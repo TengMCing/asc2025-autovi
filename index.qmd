@@ -48,8 +48,7 @@ Hi! I am Patrick Li.
 
 - I completed my PhD in Statistics at EBS, Monash University. My research focused on computer vision and data visualization, with an emphasis on developing visual analytics methods to assess residual plots.
 
-- I am currently working at ANU for the Analytics for the Australian Grains Industry
-(AAGI) project, primarily on machine learning, image analytics, and plant phenotyping projects.
+- I am a postdoctoral researcher at ANU contributing to the Analytics for the Australian Grains Industry (AAGI) project, where my work centres on machine learning, image analytics, and plant phenotyping.
 
 ---
 
@@ -742,8 +741,8 @@ checker$plot_resid()
 
 ```{r}
 #| echo: false
-#| fig-height: 6.5
-#| fig-width: 6.5
+#| fig-height: 5
+#| fig-width: 5
 #| fig-align: center
 fitted_model <- lm(MEDV ~ RM + LSTAT + PTRATIO, data = housing)
 tibble(.fitted = fitted(fitted_model),
@@ -796,8 +795,8 @@ checker$rotate_resid() |>
 ```{r}
 #| echo: false
 #| message: false
-#| fig-height: 6.5
-#| fig-width: 6.5
+#| fig-height: 5
+#| fig-width: 5
 #| fig-align: center
 checker$rotate_resid() |>
   VI_MODEL$plot(theme = theme_light(base_size = 18), size = 1, remove_grid_line = TRUE, remove_axis = TRUE)
@@ -883,11 +882,12 @@ checker$summary_plot()
 
 ```{r}
 #| echo: false
-#| fig-width: 8
-#| fig-height: 7
+#| fig-width: 4.5
+#| fig-height: 4.5
+#| dpi: 300
 checker$summary_plot() +
-  theme_light(base_size = 18) +
-  theme(legend.position = "bottom", legend.box="vertical")
+  theme(legend.position = "bottom", legend.box="vertical") +
+  labs(linetype = "")
   
 ```
 
@@ -901,10 +901,14 @@ checker$summary_plot() +
 
 ## Example: Left-triangle
 
+::: {.columns}
+
+::: {.column}
+
 Breusch–Pagan test $p$-value = 0.0457
 
 
-```{r}
+```{r fig.height=5, fig.width=5, fig.align='center'}
 set.seed(452)
 ori_x <- rand_lognormal()
 dat <- heter_model(b = 0, x = closed_form(~-ori_x))$gen(300)
@@ -912,18 +916,23 @@ dat <- heter_model(b = 0, x = closed_form(~-ori_x))$gen(300)
 mod <- lm(y ~ x, data = dat)
 my_vi <- autovi::auto_vi(fitted_model = mod)
 my_vi$get_fitted_and_resid() |>
-  VI_MODEL$plot(theme = theme_light(base_size = 18), size = 1, remove_grid_line = TRUE, remove_axis = TRUE) -> p1
+  VI_MODEL$plot(theme = theme_light(base_size = 18), size = 1, remove_grid_line = TRUE, remove_axis = TRUE)
 ```
 
-```{r fig.height=7, fig.width=10, fig.align="center"}
+:::
+
+::: {.column}
+
+```{r fig.height=4.5, fig.width=4.5, dpi=300}
 my_vi$check_result <- readRDS(here::here("data/fig1_check.rds"))
 my_vi$summary_plot() +
-  theme_light(base_size = 18) +
   theme(legend.position = "bottom", legend.box="vertical") +
-  labs(linetype = "") -> p2
-
-patchwork::wrap_plots(p1, p2, ncol = 2)
+  labs(linetype = "")
 ```
+
+:::
+
+:::
 
 
 ---
